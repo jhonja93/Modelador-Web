@@ -1,0 +1,9 @@
+<header class="barra">
+  <a href="/" class="marca"><img src="/img/logo.png" alt="" width="34" height="23"> Draw-ER</a>
+  <div class="barra-centro"><%- typeof centro !== 'undefined' ? centro : '' %></div>
+  <div class="usuario">
+    <span class="avatar" data-nombre="<%= usuario.nombre %>" data-id="<%= usuario.id %>"></span>
+    <span class="usuario-nombre"><%= usuario.nombre %></span>
+    <form method="post" action="/salir"><button class="boton boton-texto">Salir</button></form>
+  </div>
+</header>

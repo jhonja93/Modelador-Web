@@ -1,0 +1,32 @@
+<%- include('parciales/cabecera', { titulo: 'Mis diagramas' }) %>
+<%- include('parciales/barra', { usuario }) %>
+<main class="panel">
+  <section class="panel-encabezado">
+    <h1>Mis diagramas</h1>
+    <form id="form-nuevo" class="en-linea">
+      <input name="nombre" placeholder="Nombre del nuevo diagrama" required maxlength="80" aria-label="Nombre del nuevo diagrama">
+      <button class="boton boton-primario">+ Nuevo diagrama</button>
+    </form>
+  </section>
+  <p id="mensaje-panel" class="alerta" role="alert" hidden></p>
+  <div id="propios" class="cuadricula" aria-live="polite"></div>
+
+  <h2>Compartidos conmigo</h2>
+  <div id="compartidos" class="cuadricula" aria-live="polite"></div>
+</main>
+
+<template id="plantilla-diagrama">
+  <article class="tarjeta diagrama">
+    <a class="diagrama-abrir">
+      <div class="diagrama-miniatura" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h3 class="diagrama-nombre"></h3>
+    </a>
+    <p class="diagrama-detalle"></p>
+    <div class="diagrama-acciones"></div>
+  </article>
+</template>
+
+<script src="/js/comun.js"></script>
+<script src="/js/panel.js"></script>
+</body>
+</html>

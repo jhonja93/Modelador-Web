@@ -1,0 +1,23 @@
+<%- include('parciales/cabecera', { titulo: 'Ingresar', clase: 'pagina-acceso' }) %>
+<main class="acceso">
+  <img src="/img/logo.png" alt="Draw-ER" class="acceso-logo" width="180" height="120">
+  <p class="acceso-lema">Diagramas entidad-relación, en equipo y en tiempo real.</p>
+
+  <form method="post" action="/ingresar" class="tarjeta formulario">
+    <h1>Ingresar</h1>
+    <% if (error) { %><p class="alerta" role="alert"><%= error %></p><% } %>
+    <label>Correo
+      <input type="email" name="email" required autocomplete="email" value="<%= valores.email || '' %>" autofocus>
+    </label>
+    <label>Contraseña
+      <input type="password" name="password" required autocomplete="current-password">
+    </label>
+    <button class="boton boton-primario">Ingresar</button>
+    <% if (google) { %>
+      <a href="/auth/google" class="boton boton-google">Continuar con Google</a>
+    <% } %>
+    <p class="nota">¿No tienes cuenta? <a href="/registro">Regístrate</a></p>
+  </form>
+</main>
+</body>
+</html>

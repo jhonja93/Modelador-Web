@@ -1,0 +1,28 @@
+<%- include('parciales/cabecera', { titulo: 'Crear cuenta', clase: 'pagina-acceso' }) %>
+<main class="acceso">
+  <img src="/img/logo.png" alt="Draw-ER" class="acceso-logo" width="180" height="120">
+
+  <form method="post" action="/registro" class="tarjeta formulario">
+    <h1>Crear cuenta</h1>
+    <% if (error) { %><p class="alerta" role="alert"><%= error %></p><% } %>
+    <label>Nombre
+      <input name="nombre" required maxlength="80" autocomplete="name" value="<%= valores.nombre || '' %>" autofocus>
+    </label>
+    <label>Correo
+      <input type="email" name="email" required autocomplete="email" value="<%= valores.email || '' %>">
+    </label>
+    <label>Contraseña <small>(mínimo 8 caracteres)</small>
+      <input type="password" name="password" required minlength="8" autocomplete="new-password">
+    </label>
+    <label>Repite la contraseña
+      <input type="password" name="confirmacion" required minlength="8" autocomplete="new-password">
+    </label>
+    <button class="boton boton-primario">Crear cuenta</button>
+    <% if (google) { %>
+      <a href="/auth/google" class="boton boton-google">Continuar con Google</a>
+    <% } %>
+    <p class="nota">¿Ya tienes cuenta? <a href="/ingresar">Ingresa</a></p>
+  </form>
+</main>
+</body>
+</html>

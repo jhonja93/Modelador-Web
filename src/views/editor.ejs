@@ -1,0 +1,100 @@
+<%- include('parciales/cabecera', { titulo: diagrama.nombre, clase: 'pagina-editor' }) %>
+<%- include('parciales/barra', { usuario, centro: '<h1 id="nombre-diagrama" class="nombre-diagrama"></h1>' }) %>
+
+<div class="editor" id="editor"
+     data-diagrama="<%= diagrama.id %>" data-nombre="<%= diagrama.nombre %>"
+     data-es-dueno="<%= diagrama.esDueno %>" data-usuario="<%= usuario.id %>">
+
+  <nav class="herramientas" aria-label="Herramientas">
+    <button class="boton" id="btn-entidad" title="Nueva entidad (o doble clic en el lienzo)">▭ Entidad</button>
+    <button class="boton" id="btn-eliminar" title="Eliminar selección (Supr)" disabled>🗑 Eliminar</button>
+    <span class="separador"></span>
+    <button class="boton" id="btn-alejar" title="Alejar">−</button>
+    <button class="boton" id="btn-zoom" title="Restablecer zoom">100 %</button>
+    <button class="boton" id="btn-acercar" title="Acercar">+</button>
+    <button class="boton" id="btn-ajustar" title="Ajustar el diagrama a la pantalla">⤢ Ajustar</button>
+    <span class="separador"></span>
+    <button class="boton" id="btn-png">Exportar PNG</button>
+    <button class="boton" id="btn-svg">Exportar SVG</button>
+    <% if (diagrama.esDueno) { %>
+      <span class="separador"></span>
+      <button class="boton boton-primario" id="btn-compartir">Compartir</button>
+    <% } %>
+    <span class="estado-conexion" id="estado-conexion">Conectando…</span>
+  </nav>
+
+  <div class="lienzo-contenedor" id="lienzo-contenedor">
+    <div id="lienzo"></div>
+    <p class="ayuda-lienzo" id="ayuda-lienzo" hidden>
+      Doble clic en el lienzo para crear una entidad.<br>
+      Arrastra desde el círculo azul de una entidad hasta otra para relacionarlas.
+    </p>
+  </div>
+
+  <aside class="lateral">
+    <section class="panel-lateral" id="propiedades">
+      <h2>Propiedades</h2>
+      <p class="nota" id="sin-seleccion">Selecciona una entidad o una relación para editarla.</p>
+
+      <form id="form-entidad" hidden>
+        <label>Nombre de la entidad
+          <input name="nombre" maxlength="40" required>
+        </label>
+        <label>Atributos <small>(uno por línea; marca la clave con *)</small>
+          <textarea name="atributos" rows="6" spellcheck="false" placeholder="*id&#10;nombre&#10;correo"></textarea>
+        </label>
+        <label class="fila">Color
+          <input type="color" name="color" value="#2d7ff9">
+        </label>
+      </form>
+
+      <form id="form-relacion" hidden>
+        <label>Nombre de la relación
+          <input name="nombre" maxlength="40" placeholder="por ejemplo: tiene">
+        </label>
+        <label>Cardinalidad en el origen <span class="nota" id="nombre-origen"></span>
+          <select name="origen"></select>
+        </label>
+        <label>Cardinalidad en el destino <span class="nota" id="nombre-destino"></span>
+          <select name="destino"></select>
+        </label>
+      </form>
+    </section>
+
+    <section class="panel-lateral">
+      <h2>Conectados</h2>
+      <ul class="presentes" id="presentes"></ul>
+    </section>
+
+    <section class="panel-lateral chat">
+      <h2>Chat</h2>
+      <ol class="mensajes" id="mensajes" aria-live="polite"></ol>
+      <form id="form-chat" class="en-linea">
+        <input name="texto" maxlength="1000" placeholder="Escribe un mensaje…" autocomplete="off" aria-label="Mensaje">
+        <button class="boton">Enviar</button>
+      </form>
+    </section>
+  </aside>
+</div>
+
+<dialog id="dialogo-compartir" class="dialogo">
+  <form method="dialog" class="cerrar-dialogo"><button class="boton boton-texto" aria-label="Cerrar">✕</button></form>
+  <h2>Compartir diagrama</h2>
+  <p class="nota">Las personas que agregues podrán ver y editar el diagrama en tiempo real.</p>
+  <form id="form-compartir" class="en-linea">
+    <input type="email" name="email" placeholder="correo@ejemplo.com" required aria-label="Correo">
+    <button class="boton boton-primario">Agregar</button>
+  </form>
+  <p class="alerta" id="error-compartir" role="alert" hidden></p>
+  <ul class="colaboradores" id="colaboradores"></ul>
+</dialog>
+
+<p class="aviso" id="aviso" role="status" hidden></p>
+
+<script src="/vendor/joint/joint.min.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/comun.js"></script>
+<script src="/js/er.js"></script>
+<script src="/js/editor.js"></script>
+</body>
+</html>
